@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodDono – Can I donate?</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-protected>
+
+  <header class="top">
+    <a class="brand" href="index.html">BloodDono</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a class="auth-only" hidden href="find.html">Find donors</a>
+      <a class="auth-only" hidden href="requests.html">Requests</a>
+      <a class="auth-only" hidden href="compatibility.html">Compatibility</a>
+      <a class="auth-only" hidden href="register.html">Become a donor</a>
+      <a class="auth-only" hidden href="eligibility.html" aria-current="page">Eligibility</a>
+      <a class="auth-only" hidden href="wall.html">Thank-you wall</a>
+      <a class="admin-only" hidden href="admin.html">Admin</a>
+      <a href="login.html" id="authLink">Login</a>
+    </nav>
+  </header>
+
+  <section class="banner"><div class="banner-inner"><div class="page-head">
+      <h1>Can I donate?</h1>
+      <p class="muted">General guidelines. The doctor at the donation centre makes the final call.</p>
+    </div></div></section>
+
+  <main class="page">
+    <form id="eligForm" class="reg checker" autocomplete="off">
+      <h2 class="span2">Check your eligibility</h2>
+      <label>Age <input id="eAge" type="number" min="1" max="100" required></label>
+      <label>Weight (kg) <input id="eWeight" type="number" min="10" max="250" step="0.1" required></label>
+      <label>Hemoglobin (g/dL) <input id="eHb" type="number" min="5" max="25" step="0.1" required></label>
+      <label>Gender
+        <select id="eGender" required>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label>Last donated on <span class="muted">(optional)</span>
+        <input id="eLast" type="date">
+      </label>
+      <button type="submit">Check now</button>
+      <div id="eResult" class="span2" aria-live="polite"></div>
+    </form>
+
+    <ul class="elig">
+      <li><strong>Age 18–65</strong> and weight of at least 45 kg.</li>
+      <li><strong>Hemoglobin</strong> of at least 12.5 g/dL.</li>
+      <li><strong>Gap between donations:</strong> about 3 months for men, 4 months for women.</li>
+      <li><strong>Postpone</strong> if you have fever, infection, recent surgery, a tattoo or piercing in the last 6 months, or are on certain medicines.</li>
+      <li><strong>Eat and drink well</strong> before donating; avoid donating on an empty stomach.</li>
+    </ul>
+
+    <p class="cta"><a class="button" href="register.html">Register as a donor</a></p>
+  </main>
+
+  <footer>
+    <p>BloodDono is a demo project. Donor data is saved only in this browser (localStorage). In an emergency, call your nearest blood bank or hospital — in India, dial 104 or 108.</p>
+    <p class="foot-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

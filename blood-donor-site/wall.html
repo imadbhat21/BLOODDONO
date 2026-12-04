@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodDono – Thank-you wall</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-protected>
+
+  <header class="top">
+    <a class="brand" href="index.html">BloodDono</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a class="auth-only" hidden href="find.html">Find donors</a>
+      <a class="auth-only" hidden href="requests.html">Requests</a>
+      <a class="auth-only" hidden href="compatibility.html">Compatibility</a>
+      <a class="auth-only" hidden href="register.html">Become a donor</a>
+      <a class="auth-only" hidden href="eligibility.html">Eligibility</a>
+      <a class="auth-only" hidden href="wall.html" aria-current="page">Thank-you wall</a>
+      <a class="admin-only" hidden href="admin.html">Admin</a>
+      <a href="login.html" id="authLink">Login</a>
+    </nav>
+  </header>
+
+  <section class="banner"><div class="banner-inner"><div class="page-head">
+    <h1>Thank-you wall</h1>
+    <p class="muted">Short notes from people whose lives were touched by a donor.</p>
+  </div></div></section>
+
+  <main class="page">
+    <form class="search" autocomplete="off" onsubmit="return false">
+      <label>
+        Blood group
+        <select id="wGroup">
+          <option value="">Any group</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+      </label>
+      <a class="button" href="find.html">Find a donor to thank</a>
+    </form>
+
+    <div class="block-head results-head">
+      <h2>Notes</h2>
+      <p id="wallCount" class="muted"></p>
+    </div>
+    <div id="wallList" class="thanks-list"></div>
+    <p class="muted note">To thank a donor, open Find donors and tap “Say thank you” on their card. Please keep notes kind and never write phone numbers.</p>
+  </main>
+
+  <footer>
+    <p>BloodDono is a demo project. Donor data is saved only in this browser (localStorage). In an emergency, call your nearest blood bank or hospital — in India, dial 104 or 108.</p>
+    <p class="foot-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

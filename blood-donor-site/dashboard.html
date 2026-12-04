@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BloodDono – Dashboard</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top">
+        <a class="brand" href="index.html">BloodDono</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a class="auth-only" hidden href="find.html">Find donors</a>
+            <a class="auth-only" hidden href="requests.html">Requests</a>
+            <a class="auth-only" hidden href="compatibility.html">Compatibility</a>
+            <a class="auth-only" hidden href="register.html">Become a donor</a>
+            <a class="auth-only" hidden href="eligibility.html">Eligibility</a>
+            <a class="auth-only" hidden href="wall.html">Thank-you wall</a>
+            <a class="admin-only" hidden href="admin.html">Admin</a>
+            <a href="login.html" id="authLink">Login</a>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <div class="banner-inner dash-head">
+            <div class="page-head">
+                <h1 id="welcome">Hello</h1>
+                <p class="muted">Your donations, donors and requests in one place.</p>
+            </div>
+            <button type="button" id="logoutBtn" class="ghost">Log out</button>
+        </div>
+    </section>
+
+    <main class="page" id="dash">
+        <div class="stats">
+            <div class="stat"><span class="num" id="stTotal">0</span><span>Donors listed</span></div>
+            <div class="stat"><span class="num" id="stAvail">0</span><span>Available now</span></div>
+            <div class="stat"><span class="num" id="stReq">0</span><span>Open blood requests</span></div>
+            <div class="stat"><span class="num" id="stMine">0</span><span>Donors you added</span></div>
+        </div>
+
+        <section class="panel tracker" aria-labelledby="trkHead">
+            <h2 id="trkHead">My donations</h2>
+            <div class="trk-stats">
+                <div><span class="num" id="trkTotal">0</span><span>Donations</span></div>
+                <div><span class="num" id="trkLives">0</span><span>Lives you may have helped (up to)</span></div>
+                <div><span class="num sm" id="trkLast">—</span><span>Last donation</span></div>
+                <div><span class="num sm" id="trkNext">Now</span><span>Next eligible (women: add a month)</span></div>
+                <div><span class="num sm" id="trkLevel">Not started</span><span>Your level</span></div>
+            </div>
+            <form id="trkForm" class="inline-form" autocomplete="off">
+                <label>Date donated <input id="tDate" type="date" required></label>
+                <label>Where <input id="tPlace" type="text" required placeholder="Hospital or camp"></label>
+                <button type="submit">Log donation</button>
+            </form>
+            <p id="tMsg" class="msg" role="status"></p>
+            <div id="trkList" class="list"></div>
+        </section>
+
+        <section class="panel badge-panel" aria-labelledby="bdgHead">
+            <h2 id="bdgHead">My badges &amp; streak</h2>
+            <div class="streak-row">
+                <div class="streak"><span class="num" id="stkNow">0</span><span>donation streak</span></div>
+                <div class="streak"><span class="num" id="stkBest">0</span><span>best streak</span></div>
+                <div class="streak-note">
+                    <p id="stkNote" class="muted"></p>
+                    <div class="lvl-bar"><span id="lvlFill"></span></div>
+                    <p id="lvlText" class="muted"></p>
+                </div>
+            </div>
+            <div id="badgeGrid" class="badges"></div>
+        </section>
+
+        <section class="panel card-panel" aria-labelledby="cardHead">
+            <h2 id="cardHead">My Donor Certificate</h2>
+            <p class="muted">Make a card you can post on your WhatsApp status or Instagram story.</p>
+            <div class="card-wrap">
+                <canvas id="cardCanvas" width="1080" height="1920" role="img" aria-label="Your donor card preview"></canvas>
+                <form id="cardForm" class="mini-form" autocomplete="off">
+                    <label>Name on card <input id="cName" type="text" required minlength="2" maxlength="30"></label>
+                    <label>Blood group
+            <select id="cGroup">
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </label>
+                    <div class="card-actions">
+                        <button type="button" id="cDownload">Download Certificate</button>
+                        <button type="button" id="cShare" class="ghost">Share</button>
+                    </div>
+                    <p id="cMsg" class="msg" role="status"></p>
+                </form>
+            </div>
+        </section>
+
+        <div class="dash-grid">
+            <section class="panel" aria-labelledby="addHead">
+                <h2 id="addHead">Add a donor</h2>
+                <form id="addDonorForm" class="mini-form" autocomplete="off">
+                    <label>Full name <input id="dName" type="text" required minlength="2"></label>
+                    <label>Blood group
+            <select id="dGroup" required>
+              <option value="" disabled selected>Select</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </label>
+                    <label>City <input id="dCity" type="text" required></label>
+                    <label>Phone <input id="dPhone" type="tel" required pattern="[0-9+\s\-]{8,15}"></label>
+                    <label>Last donated on <span class="muted">(optional)</span>
+            <input id="dLast" type="date">
+          </label>
+                    <button type="submit">Add donor</button>
+                    <p id="dMsg" class="msg" role="status"></p>
+                </form>
+            </section>
+
+            <section class="panel" aria-labelledby="reqHead">
+                <h2 id="reqHead">Post a blood request</h2>
+                <form id="reqForm" class="mini-form" autocomplete="off">
+                    <label>Blood group needed
+            <select id="qGroup" required>
+              <option value="" disabled selected>Select</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </label>
+                    <label>Units needed <input id="qUnits" type="number" min="1" max="10" value="1" required></label>
+                    <label>How soon
+            <select id="qUrgency">
+              <option value="urgent">Urgent (within 24 hours)</option>
+              <option value="normal">Within a week</option>
+            </select>
+          </label>
+                    <label>Hospital <input id="qHospital" type="text" required></label>
+                    <label>City <input id="qCity" type="text" required></label>
+                    <label>Contact number <input id="qContact" type="tel" required pattern="[0-9+\s\-]{8,15}"></label>
+                    <button type="submit">Post request</button>
+                    <p id="qMsg" class="msg" role="status"></p>
+                </form>
+            </section>
+        </div>
+
+        <section class="dash-block" aria-labelledby="reqListHead">
+            <h2 id="reqListHead">Blood requests</h2>
+            <div id="reqList" class="list"></div>
+        </section>
+
+        <section class="dash-block" aria-labelledby="thHead">
+            <h2 id="thHead">Thank-you notes for your donors</h2>
+            <div id="thMine" class="thanks-list"></div>
+        </section>
+
+        <section class="dash-block" aria-labelledby="barHead">
+            <h2 id="barHead">Donors by blood group</h2>
+            <div id="bars" class="bars"></div>
+        </section>
+
+        <section class="dash-block" aria-labelledby="mineHead">
+            <div class="head-row">
+                <h2 id="mineHead">Donors you added</h2>
+                <button type="button" id="csvBtn" class="ghost small">Download all donors (CSV)</button>
+            </div>
+            <div id="mineList" class="list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>BloodDono is a demo project. Donor data is saved only in this browser (localStorage). In an emergency, call your nearest blood bank or hospital — in India, dial 104 or 108.</p>
+        <p class="foot-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

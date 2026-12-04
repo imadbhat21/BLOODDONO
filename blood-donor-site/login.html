@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodDono – Login</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="brand" href="index.html">BloodDono</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a class="auth-only" hidden href="find.html">Find donors</a>
+      <a class="auth-only" hidden href="requests.html">Requests</a>
+      <a class="auth-only" hidden href="compatibility.html">Compatibility</a>
+      <a class="auth-only" hidden href="register.html">Become a donor</a>
+      <a class="auth-only" hidden href="eligibility.html">Eligibility</a>
+      <a class="auth-only" hidden href="wall.html">Thank-you wall</a>
+      <a class="admin-only" hidden href="admin.html">Admin</a>
+      <a href="login.html" id="authLink">Login</a>
+    </nav>
+  </header>
+
+  <main class="login-wrap">
+    <div class="auth">
+      <div class="page-head">
+        <h1 id="authTitle">Log in</h1>
+        <p class="muted">Log in to open your dashboard, track donations and post blood requests.</p>
+      </div>
+
+      <div class="tabs" role="tablist" id="authTabs">
+        <button type="button" class="tab" role="tab" id="tabLogin" aria-selected="true">Log in</button>
+        <button type="button" class="tab" role="tab" id="tabSignup" aria-selected="false">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label>Email
+          <input id="lEmail" type="email" required autocomplete="email">
+        </label>
+        <label>Password
+          <input id="lPass" type="password" required minlength="6" autocomplete="current-password">
+        </label>
+        <button type="submit">Log in</button>
+        <p id="loginMsg" class="msg" role="status"></p>
+      </form>
+
+      <form id="signupForm" class="auth-form" autocomplete="on" hidden>
+        <label>Full name
+          <input id="sName" type="text" required minlength="2" autocomplete="name">
+        </label>
+        <label>Email
+          <input id="sEmail" type="email" required autocomplete="email">
+        </label>
+        <label>Password <span class="muted">(at least 6 characters)</span>
+          <input id="sPass" type="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <label class="inline-check">
+          <input id="sTerms" type="checkbox" required> I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        </label>
+        <button type="submit">Create account</button>
+        <p id="signupMsg" class="msg" role="status"></p>
+      </form>
+
+
+      <form id="socialForm" class="auth-form" autocomplete="off" hidden>
+        <p id="socialNote" class="muted"></p>
+        <label>Full name
+          <input id="soName" type="text" required minlength="2">
+        </label>
+        <label><span id="soIdText">Email</span>
+          <input id="soId" type="email" required>
+        </label>
+        <label class="inline-check" id="soDocWrap" hidden>
+          <input id="soDoc" type="checkbox"> I have added my document in DigiLocker
+        </label>
+        <label class="inline-check">
+          <input id="soTerms" type="checkbox" required> I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        </label>
+        <button type="button" id="digiAgain" class="ghost" hidden>Open DigiLocker again</button>
+        <button type="submit" id="socialGo">Continue</button>
+        <button type="button" id="socialCancel" class="ghost">Back</button>
+        <p id="socialMsg" class="msg" role="status"></p>
+      </form>
+
+      <div id="socialBox" class="social">
+        <p class="divider"><span>or continue with</span></p>
+        <div id="googleReal" class="google-real"></div>
+        <button type="button" id="googleBtn" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <button type="button" id="digiBtn" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1a4fa0" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path fill="#fff" d="M10.5 15.5 7 12l1.4-1.4 2.1 2.1 5-5L17 9l-6.5 6.5z"/></svg>
+          Continue with DigiLocker
+        </button>
+      </div>
+
+      <p class="muted note">Demo login: accounts are saved only in this browser. Google and DigiLocker work in demo mode until they are connected to the real services. Real accounts need a server and a database.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>BloodDono is a demo project. Donor data is saved only in this browser (localStorage). In an emergency, call your nearest blood bank or hospital — in India, dial 104 or 108.</p>
+    <p class="foot-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

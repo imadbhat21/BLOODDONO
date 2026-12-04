@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodDono – Blood requests</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-protected>
+
+  <header class="top">
+    <a class="brand" href="index.html">BloodDono</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a class="auth-only" hidden href="find.html">Find donors</a>
+      <a class="auth-only" hidden href="requests.html" aria-current="page">Requests</a>
+      <a class="auth-only" hidden href="compatibility.html">Compatibility</a>
+      <a class="auth-only" hidden href="register.html">Become a donor</a>
+      <a class="auth-only" hidden href="eligibility.html">Eligibility</a>
+      <a class="auth-only" hidden href="wall.html">Thank-you wall</a>
+      <a class="admin-only" hidden href="admin.html">Admin</a>
+      <a href="login.html" id="authLink">Login</a>
+    </nav>
+  </header>
+
+  <section class="banner"><div class="banner-inner"><div class="page-head">
+    <h1>Blood requests</h1>
+    <p class="muted">People who need blood right now. Urgent requests come first.</p>
+  </div></div></section>
+
+  <main class="page">
+    <form id="reqFilter" class="search" autocomplete="off" onsubmit="return false">
+      <label>
+        Blood group
+        <select id="fGroup">
+          <option value="">Any group</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+      </label>
+      <label>
+        City
+        <input id="fCity" type="text" placeholder="e.g. Pune">
+      </label>
+      <a class="button" href="dashboard.html">Post a request</a>
+    </form>
+
+    <div class="block-head results-head">
+      <h2>Requests</h2>
+      <p id="reqPageCount" class="muted"></p>
+    </div>
+    <div id="reqPageList" class="list"></div>
+    <p class="muted note">To post a request you need to log in. It opens your dashboard.</p>
+  </main>
+
+  <footer>
+    <p>BloodDono is a demo project. Donor data is saved only in this browser (localStorage). In an emergency, call your nearest blood bank or hospital — in India, dial 104 or 108.</p>
+    <p class="foot-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

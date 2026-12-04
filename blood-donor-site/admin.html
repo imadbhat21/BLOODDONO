@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodDono – Admin</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-protected data-admin>
+
+  <header class="top">
+    <a class="brand" href="index.html">BloodDono</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a class="auth-only" hidden href="find.html">Find donors</a>
+      <a class="auth-only" hidden href="requests.html">Requests</a>
+      <a class="auth-only" hidden href="compatibility.html">Compatibility</a>
+      <a class="auth-only" hidden href="register.html">Become a donor</a>
+      <a class="auth-only" hidden href="eligibility.html">Eligibility</a>
+      <a class="auth-only" hidden href="wall.html">Thank-you wall</a>
+      <a class="admin-only" hidden href="admin.html" aria-current="page">Admin</a>
+      <a href="login.html" id="authLink">Login</a>
+    </nav>
+  </header>
+
+  <section class="banner"><div class="banner-inner">
+    <div class="page-head">
+      <h1>Admin panel</h1>
+      <p class="muted">Manage donors, blood requests and accounts.</p>
+    </div>
+  </div></section>
+
+  <main class="page" id="adminPage">
+    <div class="stats">
+      <div class="stat"><span class="num" id="aUsers">0</span><span>Accounts</span></div>
+      <div class="stat"><span class="num" id="aDonors">0</span><span>Donors listed</span></div>
+      <div class="stat"><span class="num" id="aHidden">0</span><span>Donors hidden</span></div>
+      <div class="stat"><span class="num" id="aReq">0</span><span>Open requests</span></div>
+      <div class="stat"><span class="num" id="aDon">0</span><span>Donations logged</span></div>
+    </div>
+
+    <section class="dash-block" aria-labelledby="aDonHead">
+      <div class="head-row">
+        <h2 id="aDonHead">All donors</h2>
+        <label class="admin-search">Search
+          <input id="aSearch" type="search" placeholder="Name, city, phone or group">
+        </label>
+      </div>
+      <div id="aDonorList" class="list"></div>
+    </section>
+
+    <section class="dash-block" aria-labelledby="aReqHead">
+      <h2 id="aReqHead">Blood requests</h2>
+      <div id="aReqList" class="list"></div>
+    </section>
+
+    <section class="dash-block" aria-labelledby="aThHead">
+      <h2 id="aThHead">Thank-you notes</h2>
+      <div id="aThanksList" class="thanks-list"></div>
+    </section>
+
+    <section class="dash-block" aria-labelledby="aUserHead">
+      <h2 id="aUserHead">Accounts</h2>
+      <div id="aUserList" class="list"></div>
+    </section>
+
+    <p class="muted note">Demo admin: data lives in this browser only, and the admin check is done in the page, so it is not real security. A real admin panel needs a server with proper roles.</p>
+  </main>
+
+  <footer>
+    <p>BloodDono is a demo project. Donor data is saved only in this browser (localStorage). In an emergency, call your nearest blood bank or hospital — in India, dial 104 or 108.</p>
+    <p class="foot-links"><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
